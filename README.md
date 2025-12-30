@@ -20,7 +20,6 @@
   - `BERT_play.py`: 加载模型进行推理，并将结果（包括混淆矩阵）上传到 SwanLab。
   - `BERT_play_local.py`: 纯本地推理脚本，不依赖 SwanLab，直接在控制台输出结果并显示混淆矩阵图。
 - **实验跟踪**: 集成了 `SwanLab` 回调函数，可在训练期间记录指标、配置和模型预测。
-- **数据可视化**: 包含 `plot_matrix.py` 脚本，用于生成和显示混淆矩阵以评估模型。
 
 ## 安装指南
 
@@ -189,16 +188,6 @@ unidirectional       0.5000 (50.00%) ✓ 完成
 **参数说明:**
 - `--model_path`: 模型路径，可以是任何训练好的模型目录，默认为 `./sentiment_model_standard`
 
-### 可视化混淆矩阵
-
-要根据特定数据生成混淆矩阵的可视化结果，可以修改并运行 `plot_matrix.py` 脚本。
-
-```bash
-python plot_matrix.py
-```
-
-该脚本将显示混淆矩阵图，您可以将其保存用于分析。
-
 ---
 
 ## BERT Sentiment Analysis Project
@@ -223,7 +212,6 @@ The project also integrates with `SwanLab` for experiment tracking, allowing for
   - `BERT_play.py`: Load the model for inference and upload results (including confusion matrix) to SwanLab.
   - `BERT_play_local.py`: Purely local inference script, does not rely on SwanLab, directly outputs results to the console and displays confusion matrix plot.
 - **Experiment Tracking**: Integrated `SwanLab` callbacks to log metrics, configurations, and model predictions during training.
-- **Data Visualization**: Includes a script (`plot_matrix.py`) to generate and display a confusion matrix for model evaluation.
 
 ### Installation
 
@@ -334,13 +322,3 @@ This project provides two scripts for inference:
 
 **Parameter:**
 - `--model_path`: Path to the trained model directory. Can be any trained model. Default is `./sentiment_model_standard`
-
-### Visualizing a Confusion Matrix
-
-To generate a confusion matrix visualization based on specific data, you can modify and run the `plot_matrix.py` script.
-
-```bash
-python plot_matrix.py
-```
-
-This will display a plot of the confusion matrix, which can be saved for analysis.
