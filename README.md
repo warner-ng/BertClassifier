@@ -1,5 +1,7 @@
 # BERT 情感分析项目
 
+[English](#bert-sentiment-analysis-project) | 中文
+
 ## 项目概述
 
 本项目提供了一套全面的工具，用于微调和评估基于 BERT 的情感分析模型。该项目基于 Hugging Face `transformers` 库构建，并使用 IMDB 数据集进行训练和评估。主要目标是展示标准的微调流程，并通过消融研究探讨不同模型配置对性能的影响。
@@ -132,23 +134,22 @@ python evaluate_all_models.py
 - 输出详细的准确率对比
 - 计算与完整模型（full）的性能差距
 
-示例输出：
+
+我们的评估结果如下
 ```
 ================================================================================
-BERT 消融实验 - 模型准确率评估
-================================================================================
-模式                   准确率           状态
+模式                   准确率             状态
 --------------------------------------------------------------------------------
-full                 0.9234 (92.34%)  ✓ 完成
-scratch              0.7891 (78.91%)  ✓ 完成
-frozen               0.8745 (87.45%)  ✓ 完成
-unidirectional       0.8923 (89.23%)  ✓ 完成
+full                 0.9402 (94.02%) ✓ 完成
+scratch              0.5000 (50.00%) ✓ 完成
+frozen               0.6841 (68.41%) ✓ 完成
+unidirectional       0.5000 (50.00%) ✓ 完成
 ================================================================================
 
 与完整模型的性能差距:
-  scratch            : -13.43%
-  frozen             : -4.89%
-  unidirectional     : -3.11%
+  scratch             : -44.02%
+  frozen              : -25.62%
+  unidirectional      : -44.02%
 ```
 
 **注意**：完整评估需要 10-20 分钟（取决于 GPU 性能）。
@@ -161,21 +162,32 @@ unidirectional       0.8923 (89.23%)  ✓ 完成
    如果您只想在本地快速查看模型预测结果，请使用 `BERT_play_local.py`。
 
    ```bash
+   # 使用默认模型 (sentiment_model_standard)
    python BERT_play_local.py
+   
+   # 指定模型路径
+   python BERT_play_local.py --model_path ./sentiment_model_large
+
    ```
 
-   该脚本会加载默认模型，在控制台打印预测结果，并生成一个本地的混淆矩阵图像。
+   该脚本会加载指定模型，在控制台打印预测结果，并生成一个本地的混淆矩阵图像。
 
 2. **使用 SwanLab 进行推理和记录:**
    如果您想将推理结果记录到 SwanLab 以便跟踪和比较，请使用 `BERT_play.py`。
 
    ```bash
+   # 使用默认模型 (sentiment_model_standard)
    python BERT_play.py
+   
+   # 指定模型路径
+   python BERT_play.py --model_path ./sentiment_model_large
+
    ```
 
    该脚本会将预测的文本和混淆矩阵上传到您的 SwanLab 项目中。
 
-您可以修改任一脚本以从其他目录加载模型（例如消融实验生成的模型），或对不同的输入文本进行预测。
+**参数说明:**
+- `--model_path`: 模型路径，可以是任何训练好的模型目录，默认为 `./sentiment_model_standard`
 
 ### 可视化混淆矩阵
 
@@ -190,6 +202,8 @@ python plot_matrix.py
 ---
 
 ## BERT Sentiment Analysis Project
+
+English | [中文](#bert-情感分析项目)
 
 ### Project Overview
 
@@ -293,21 +307,33 @@ This project provides two scripts for inference:
    To quickly perform inference locally without logging to SwanLab, use the `BERT_play_local.py` script.
 
    ```bash
+   # Use default model (sentiment_model_standard)
    python BERT_play_local.py
+   
+   # Specify model path
+   python BERT_play_local.py --model_path ./sentiment_model_large
+   python BERT_play_local.py --model_path ./sentiment_model_scratch
+   python BERT_play_local.py --model_path ./sentiment_model_frozen
    ```
 
-   This script will load the default model, print predictions to the console, and display a locally generated confusion matrix.
+   This script will load the specified model, print predictions to the console, and display a locally generated confusion matrix.
 
 2. **Inference with SwanLab Logging:**
    To log inference results to SwanLab for tracking and comparison, use the `BERT_play.py` script.
 
    ```bash
+   # Use default model (sentiment_model_standard)
    python BERT_play.py
+   
+   # Specify model path
+   python BERT_play.py --model_path ./sentiment_model_large
+   python BERT_play.py --model_path ./sentiment_model_unidirectional
    ```
 
    This will upload the predicted texts and the confusion matrix to your SwanLab project.
 
-You can modify either script to load models from other directories (e.g., from an ablation run) or to predict on different input texts.
+**Parameter:**
+- `--model_path`: Path to the trained model directory. Can be any trained model. Default is `./sentiment_model_standard`
 
 ### Visualizing a Confusion Matrix
 
